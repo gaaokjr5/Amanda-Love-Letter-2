@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Dearest Amanda ❤️</title>
+    <!-- Montserrat Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffd6e8 0%, #ffb3c6 50%, #ff8fab 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+        /* Floating Animation */
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        /* Login Page */
+        
+        .login-container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 3rem 4rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 77, 121, 0.3);
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            border: 2px solid #ff8fab;
+        }
+        
+        .welcome-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #d63384;
+            margin-bottom: 2rem;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .input-box {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ffb3c6;
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+        
+        .input-box:focus {
+            border-color: #d63384;
+        }
+        
+        .submit-btn {
+            background: #d63384;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background: #b92b70;
+        }
+        /* Popup Styles */
+        
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .popup-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(214, 51, 132, 0.3);
+            border: 2px solid #ff8fab;
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .popup-content h3 {
+            color: #d63384;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .popup-buttons button {
+            margin: 0 0.8rem;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .yes-btn {
+            background: #d63384;
+            color: white;
+        }
+        
+        .no-btn {
+            background: #ffb3c6;
+            color: #880e4f;
+        }
+        /* Letter Page */
+        
+        .letter-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 12px 35px rgba(214, 51, 132, 0.3);
+            width: 90%;
+            max-width: 700px;
+            border: 2px solid #ff8fab;
+            display: none;
+            text-align: center;
+        }
+        
+        .letter-text {
+            color: #662549;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            transition: opacity 0.5s ease;
+        }
+        
+        .click-btn {
+            background: linear-gradient(135deg, #ff8fab, #d63384);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            animation: float 3.5s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+            transition: opacity 0.5s ease;
+        }
+        
+        .final-message {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d63384;
+            display: none;
+            animation: float 3s ease-in-out infinite;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <h1 class="welcome-text">WELCOME ENGR. MRS. AMANDA KUYINU</h1>
+        <input type="password" id="passwordInput" class="input-box" placeholder="Enter your secret password ❤️">
+        <button class="submit-btn" onclick="checkPassword()">Open My Letter</button>
+    </div>
+
+    <!-- Confirmation Popup -->
+    <div class="popup" id="confirmPopup">
+        <div class="popup-content">
+            <h3>Are You Sure ?! ❤️</h3>
+            <div class="popup-buttons">
+                <button class="yes-btn" onclick="openLetter()">Yes</button>
+                <button class="no-btn" onclick="showTryAgain()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Funny Popup -->
+    <div class="popup" id="funnyPopup">
+        <div class="popup-content">
+            <h3>Common Click Yes Jorrr! 😤❤️</h3>
+            <button class="yes-btn" onclick="closeFunny()">Okay 😊</button>
+        </div>
+    </div>
+
+    <!-- Love Letter Page -->
+    <div class="letter-container" id="letterPage">
+        <div class="letter-text" id="letterContent">
+            My dearest Chimamanda,<br><br> I don't say this enough, but I want you to know it, really know it: you are one of the best things that has ever happened to me. Before you, I didn't understand what it meant to feel completely at ease with another
+            person, to laugh so easily, to feel so seen.<br><br> You have a way of making ordinary days feel a little brighter, just by being in them. Whether we're talking for hours or sitting in comfortable silence, being with you feels like home.<br><br>            I want you to know that no matter what life throws our way, I'll be right there beside you. Through the good days and the hard ones, through your doubts and your dreams, I'm not going anywhere. You can lean on me, always.<br><br> Thank you
+            for choosing me, for trusting me with your heart. I promise to take care of it.<br> I love you, today and every day after.<br><br> Yours always,<br> Your hubby, BAYOside
+        </div>
+        <button class="click-btn" id="revealBtn" onclick="showFinalText()">Click Me!!!!</button>
+        <div class="final-message" id="finalMsg">I LOVE YOU MAMA ❤️</div>
+    </div>
+
+    <script>
+        const correctPassword = "bayomybabelovesme181025";
+
+        function checkPassword() {
+            const entered = document.getElementById("passwordInput").value;
+            if (entered === correctPassword) {
+                document.getElementById("confirmPopup").style.display = "flex";
+            } else {
+                alert("Oops! Wrong password, try again baby ❤️");
+            }
+        }
+
+        function openLetter() {
+            document.getElementById("confirmPopup").style.display = "none";
+            document.getElementById("loginPage").style.display = "none";
+            document.getElementById("letterPage").style.display = "block";
+        }
+
+        function showTryAgain() {
+            document.getElementById("confirmPopup").style.display = "none";
+            document.getElementById("funnyPopup").style.display = "flex";
+        }
+
+        function closeFunny() {
+            document.getElementById("funnyPopup").style.display = "none";
+            document.getElementById("confirmPopup").style.display = "flex";
+        }
+
+        function showFinalText() {
+            // Hide letter and button
+            document.getElementById("letterContent").style.opacity = "0";
+            document.getElementById("revealBtn").style.opacity = "0";
+
+            // After fade-out, remove them completely and show final message
+            setTimeout(() => {
+                document.getElementById("letterContent").style.display = "none";
+                document.getElementById("revealBtn").style.display = "none";
+                document.getElementById("finalMsg").style.display = "block";
+            }, 500);
+        }
+    </script>
+
+</body>
+
+</html>
